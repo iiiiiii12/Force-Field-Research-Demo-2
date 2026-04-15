@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Humanitarian Shield - Engineering Reveal</title>
+    <style>
+        :root {
+            --cyan: #00f2ff;
+            --red: #ff3333;
+            --gold: #ffcc00;
+            --glass: rgba(0, 242, 255, 0.05);
+        }
+        body {
+            background: #000;
+            color: var(--cyan);
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Stages */
+        .stage { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 1s ease-in-out; }
+        .hidden { opacity: 0; transform: scale(1.1); pointer-events: none; }
+
+        /* Stage 1: Hardware Close-up */
+        .watch-preview {
+            width: 320px; height: 320px;
+            background: linear-gradient(145deg, #111, #000);
+            border-radius: 60px;
+            border: 2px solid #222;
+            box-shadow: 0 0 80px rgba(0, 242, 255, 0.1);
+            display: flex; justify-content: center; align-items: center;
+            position: relative;
+        }
+        .hardware-label {
+            position: absolute; font-size: 11px; letter-spacing: 2px;
+            padding: 10px; border-left: 2px solid var(--cyan);
+            background: var(--glass); opacity: 0; transition: 0.8s;
+        }
+
+        /* Stage 2: Shield & Logic */
+        .sim-area { position: relative; width: 800px; height: 500px; display: flex; justify-content: center; align-items: center; }
+        
+        .shield-bubble {
+            position: absolute; width: 260px; height: 260px;
+            border-radius: 50%; border: 2px solid var(--cyan);
+            background: radial-gradient(circle, transparent 50%, rgba(0, 242, 255, 0.2) 100%);
+            box-shadow: 0 0 40px var(--cyan);
+            opacity: 0; transform: scale(0.5); transition: 0.2s;
+        }
+        .active-shield { opacity: 1; transform: scale(1); animation: hum 0.05s infinite; }
+
+        /* The Bullet */
+        .bullet {
+            position: absolute; width: 30px; height: 4px;
+            background: var(--red); right: -100px;
+            box-shadow: -10px 0 15px var(--red);
+        }
+
+        /* Logic Pop-up (Section 3.3) */
+        .logic-card {
+            position: absolute; top: 10%; right: 5%;
+            width: 250px; background: rgba(0,0,0,0.9);
+            border: 1px solid var(--cyan); padding: 15px;
+            font-size: 11px; opacity: 0; transition: 0.5s;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+        .visible-logic { opacity: 1; transform: translateX(-20px); }
+
+        button {
+            margin-top: 50px; background: transparent; color: var(--cyan);
+            border: 1px solid var(--cyan); padding: 15px 40px;
+            cursor: pointer; letter-spacing: 3px; font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background: var(--cyan); color: #000; box-shadow: 0 0 30px var(--cyan); }
+
+        @keyframes hum { 0% { transform: scale(1); } 100% { transform: scale(1.02); } }
+        @keyframes sweep { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: HARDWARE REVEAL -->
+    <div id="st1" class="stage">
+        <h1 style="letter-spacing: 15px; font-weight: 200;">HARDWARE STACK</h1>
+        <div class="watch-preview">
+            <div style="width: 260px; height: 260px; border-radius: 50%; border: 1px solid #333; position: relative; overflow: hidden;">
+                <div style="width: 100%; height: 100%; background: conic-gradient(from 0deg, transparent, var(--cyan)); opacity: 0.1; animation: sweep 4s linear infinite;"></div>
+            </div>
+            <div id="h1" class="hardware-label" style="top: -20px; left: -180px;">[3.1] NEUROMORPHIC CORE</div>
+            <div id="h2" class="hardware-label" style="top: 80px; right: -180px;">[3.2] PHOTONIC LiDAR</div>
+            <div id="h3" class="hardware-label" style="bottom: 80px; left: -180px;">[3.2] FIR HEAT SENSOR</div>
+            <div id="h4" class="hardware-label" style="bottom: -20px; right: -180px;">[3.3] ULTRASONIC ARRAY</div>
+        </div>
+        <button onclick="goToSim()">ENGAGE DEFENSE SYSTEM</button>
+    </div>
+
+    <!-- STAGE 2: SHIELD DYNAMICS -->
+    <div id="st2" class="stage hidden">
+        <h1 style="letter-spacing: 15px; font-weight: 200;">FIELD DEPLOYMENT</h1>
+        
+        <div class="sim-area">
+            <div id="shield" class="shield-bubble"></div>
+            <div id="bullet" class="bullet"></div>
+            <div style="width: 25px; height: 25px; background: #fff; border-radius: 50%; box-shadow: 0 0 20px #fff;"></div>
+            
+            <!-- Dynamic Logic Cards -->
+            <div id="logic1" class="logic-card">
+                <b style="color:white">CONSTRUCTIVE INTERFERENCE</b><br>
+                Ultrasonic waves clashing at focal point to create high-pressure air wall.
+            </div>
+            <div id="logic2" class="logic-card" style="top: 40%">
+                <b style="color:white">NEWTON'S THIRD LAW</b><br>
+                Every action has an equal reaction. Forward motion neutralized.
+            </div>
+            <div id="logic3" class="logic-card" style="top: 70%">
+                <b style="color:white">ENERGY CONVERSION</b><br>
+                Kinetic Energy (Bullet) → Potential Energy (Supercapacitors).
+            </div>
+        </div>
+        
+        <button onclick="location.reload()">RESET SYSTEM</button>
+    </div>
+
+    <script>
+        // Stage 1 Animation
+        window.onload = () => {
+            setTimeout(() => document.getElementById('h1').style.opacity = 1, 500);
+            setTimeout(() => document.getElementById('h2').style.opacity = 1, 1000);
+            setTimeout(() => document.getElementById('h3').style.opacity = 1, 1500);
+            setTimeout(() => document.getElementById('h4').style.opacity = 1, 2000);
+        };
+
+        function goToSim() {
+            document.getElementById('st1').classList.add('hidden');
+            document.getElementById('st2').classList.remove('hidden');
+            startLogicShow();
+        }
+
+        function startLogicShow() {
+            const b = document.getElementById('bullet');
+            const s = document.getElementById('shield');
+
+            // 1. Detection
+            setTimeout(() => {
+                b.style.transition = 'right 1.5s cubic-bezier(0.1, 0, 1, 1)';
+                b.style.right = '240px'; 
+            }, 1000);
+
+            // 2. Shield Deploy + Logic 1
+            setTimeout(() => {
+                s.classList.add('active-shield');
+                document.getElementById('logic1').classList.add('visible-logic');
+            }, 1800);
+
+            // 3. Impact + Logic 2
+            setTimeout(() => {
+                document.getElementById('logic2').classList.add('visible-logic');
+                b.style.background = 'white';
+                b.style.boxShadow = '0 0 30px white';
+            }, 2500);
+
+            // 4. Conversion + Logic 3
+            setTimeout(() => {
+                document.getElementById('logic3').classList.add('visible-logic');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
